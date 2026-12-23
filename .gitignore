@@ -1,0 +1,30 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Heavy Checkpoints, Datasets, & Local Benchmarks (weights live on Hugging Face Hub / Releases)
+checkpoints/*
+!checkpoints/resona_amt_v1.0.json
+benchmarks/
+data/
+*.wav
+*.flac
+*.mp3
+*.mid
+*.midi
+
+# Notebooks checkpoints & OS junk
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.log

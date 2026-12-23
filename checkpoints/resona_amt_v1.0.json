@@ -1,0 +1,63 @@
+{
+  "name": "resona-base",
+  "audio": {
+    "sample_rate": 24000,
+    "hop_length": 480,
+    "n_keys": 88,
+    "midi_min": 21,
+    "midi_max": 108,
+    "bins_per_semitone": 4,
+    "harmonics": [
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "n_ffts": [
+      4096,
+      2048,
+      1024
+    ],
+    "mr_crossover_hz": [
+      350.0,
+      1800.0
+    ],
+    "include_phase_flux": true,
+    "include_mag_flux": true
+  },
+  "model": {
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 8,
+    "ffn_mult": 2.667,
+    "conv_kernel_size": 15,
+    "stem_blocks": [
+      2,
+      2
+    ],
+    "dropout": 0.1,
+    "crf_proj_dim": 64,
+    "max_note_frames": 384,
+    "n_velocity_bins": 128,
+    "n_pedals": 3,
+    "gated_attention": true,
+    "checkpoint_mode": "none",
+    "gradient_checkpointing": false,
+    "spec_time_mask_prob": 0.0
+  },
+  "loss": {
+    "w_crf": 6.0,
+    "w_crf_z": 0.005,
+    "w_aux_frame": 1.5,
+    "w_aux_onset": 4.0,
+    "w_aux_offset": 2.5,
+    "w_ot_onset": 2.5,
+    "w_subframe": 0.5,
+    "w_velocity": 0.05,
+    "w_pedal": 0.12,
+    "velocity_sigma": 2.0
+  },
+  "calibrated_note_bias": 1.2
+}

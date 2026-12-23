@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resona-amt"
+version = "1.0.0"
+description = "Resona-AMT: Compact 9.7M-parameter solo piano Audio-to-MIDI model built from scratch (Multi-Res Harmonic+Phase Front-End, 2D Axial RoPE-Conformer, Exact Banded Neural Semi-CRF)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["audio-to-midi", "piano-transcription", "automatic-music-transcription", "mir", "pytorch", "semi-crf"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.3.0",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "soundfile>=0.12.1",
+    "mido>=1.3.2",
+    "pretty_midi>=0.2.10",
+    "mir_eval>=0.7",
+    "safetensors>=0.4.3",
+    "huggingface_hub>=0.24.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+export = ["onnx>=1.16.0", "onnxruntime>=1.18.0"]
+dev = ["pytest>=8.0.0", "matplotlib>=3.8.0"]
+
+[project.urls]
+Homepage = "https://github.com/MorsusDev/resona-amt"
+Repository = "https://github.com/MorsusDev/resona-amt"
+"Hugging Face" = "https://huggingface.co/Morsus/resona-amt"
+
+[project.scripts]
+resona-amt = "resona_amt.infer:main"
+resona-transcribe = "resona_amt.infer:main"
+resona-train = "resona_amt.train:main"
+
+[tool.setuptools.packages.find]
+include = ["resona_amt*"]
